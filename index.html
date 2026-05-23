@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramoy Shop – Belanja Hemat, Hidup Nyaman</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #f0522b;
+      --orange-light: #ff7043;
+      --orange-pale: #fff3ef;
+      --dark: #1a1a2e;
+      --gray: #f5f5f5;
+      --gray2: #e8e8e8;
+      --text: #333;
+      --text-light: #777;
+      --white: #fff;
+      --shadow: 0 2px 12px rgba(0,0,0,0.09);
+      --shadow-hover: 0 8px 28px rgba(240,82,43,0.18);
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f6f6f6;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      background: linear-gradient(135deg, #f0522b 0%, #ff8c42 100%);
+      padding: 0 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(240,82,43,0.4);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0 8px;
+    }
+
+    .logo {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: white;
+      letter-spacing: -0.5px;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      background: white;
+      color: var(--orange);
+      padding: 1px 6px;
+      border-radius: 6px;
+      margin-right: 2px;
+    }
+
+    .search-bar {
+      flex: 1;
+      display: flex;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .search-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+    }
+
+    .search-bar button {
+      background: var(--orange);
+      border: none;
+      padding: 0 14px;
+      cursor: pointer;
+      color: white;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+    .search-bar button:hover { background: #d44422; }
+
+    .header-icons {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.3rem;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .badge {
+      position: absolute;
+      top: -5px;
+      right: -6px;
+      background: white;
+      color: var(--orange);
+      font-size: 0.6rem;
+      font-weight: 800;
+      border-radius: 50%;
+      width: 16px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ─── NAV CATEGORIES ─── */
+    .nav-cats {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      padding: 8px 0;
+      scrollbar-width: none;
+    }
+    .nav-cats::-webkit-scrollbar { display: none; }
+
+    .nav-cat {
+      background: rgba(255,255,255,0.18);
+      color: white;
+      border: none;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      margin-right: 8px;
+      transition: background 0.2s;
+    }
+    .nav-cat:hover, .nav-cat.active { background: white; color: var(--orange); }
+
+    /* ─── MAIN ─── */
+    main { padding: 0 0 80px; }
+
+    /* ─── BANNER ─── */
+    .banner {
+      background: linear-gradient(135deg, #f0522b 0%, #ff8c42 60%, #ffd166 100%);
+      padding: 20px 16px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner::before {
+      content: '';
+      position: absolute;
+      top: -30px; right: -30px;
+      width: 180px; height: 180px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+    }
+
+    .banner::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: 30%;
+      width: 120px; height: 120px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+    }
+
+    .banner h2 {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: white;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .banner p { color: rgba(255,255,255,0.9); font-size: 0.85rem; margin: 4px 0 14px; }
+
+    .banner-cta {
+      background: white;
+      color: var(--orange);
+      border: none;
+      padding: 9px 22px;
+      border-radius: 24px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .banner-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+
+    .banner-badge {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: white;
+      color: var(--orange);
+      border-radius: 12px;
+      padding: 8px 14px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      z-index: 2;
+    }
+    .banner-badge .disc { font-size: 1.4rem; font-weight: 900; line-height: 1; font-family: 'Nunito', sans-serif; }
+    .banner-badge small { font-size: 0.65rem; font-weight: 600; color: var(--text-light); }
+
+    /* ─── FLASH SALE ─── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 16px 10px;
+    }
+
+    .section-title {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .see-all {
+      color: var(--orange);
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .countdown {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      margin-left: 8px;
+    }
+    .count-box {
+      background: var(--orange);
+      color: white;
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      min-width: 26px;
+      text-align: center;
+      font-family: 'Nunito', sans-serif;
+    }
+    .count-sep { color: var(--orange); font-weight: 900; font-size: 0.85rem; }
+
+    /* ─── CATEGORY ICONS ─── */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      padding: 8px 16px 16px;
+      background: white;
+      margin: 0 0 8px;
+    }
+
+    .cat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .cat-item:hover { transform: translateY(-3px); }
+
+    .cat-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .cat-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    /* ─── PROMO STRIPS ─── */
+    .promo-strip {
+      display: flex;
+      gap: 8px;
+      padding: 8px 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 4px;
+    }
+    .promo-strip::-webkit-scrollbar { display: none; }
+
+    .promo-card {
+      min-width: 160px;
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+    .promo-card:hover { transform: translateY(-3px); }
+
+    .promo-card h4 { font-size: 0.82rem; font-weight: 700; }
+    .promo-card p { font-size: 0.7rem; opacity: 0.9; margin-top: 2px; }
+    .promo-emo { font-size: 2rem; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); opacity: 0.7; }
+
+    /* ─── PRODUCT SCROLL ─── */
+    .product-scroll {
+      display: flex;
+      gap: 10px;
+      padding: 4px 16px 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      background: white;
+    }
+    .product-scroll::-webkit-scrollbar { display: none; }
+
+    /* ─── PRODUCT GRID ─── */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding: 4px 10px 16px;
+    }
+
+    /* ─── PRODUCT CARD ─── */
+    .product-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+
+    .product-card.mini {
+      min-width: 140px;
+      flex-shrink: 0;
+    }
+
+    .product-img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      background: var(--gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    .product-img-placeholder {
+      width: 100%;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+    }
+
+    .product-info { padding: 8px 10px 10px; }
+    .product-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.3;
+    }
+
+    .product-price {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--orange);
+      margin-top: 4px;
+    }
+
+    .product-original {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      text-decoration: line-through;
+      margin-left: 4px;
+      font-weight: 400;
+    }
+
+    .product-sold {
+      font-size: 0.68rem;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    .discount-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--orange);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .fave-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(255,255,255,0.85);
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: transform 0.2s;
+    }
+    .fave-btn:hover { transform: scale(1.2); }
+
+    .stars {
+      color: #ffb800;
+      font-size: 0.7rem;
+      margin-top: 3px;
+    }
+
+    /* ─── RATING BAR ─── */
+    .rating-row { display: flex; align-items: center; gap: 4px; margin-top: 3px; }
+    .rating-bar-bg { flex: 1; height: 4px; background: var(--gray2); border-radius: 2px; overflow: hidden; }
+    .rating-bar-fill { height: 100%; background: var(--orange); border-radius: 2px; }
+
+    /* ─── FREE SHIPPING TAG ─── */
+    .free-ship {
+      display: inline-block;
+      background: #e8f5e9;
+      color: #2e7d32;
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-top: 3px;
+    }
+
+    /* ─── BOTTOM NAV ─── */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      display: flex;
+      border-top: 1px solid var(--gray2);
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+      z-index: 100;
+    }
+
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 4px 10px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-light);
+      font-size: 0.62rem;
+      font-weight: 600;
+      gap: 3px;
+      transition: color 0.2s;
+      font-family: 'Poppins', sans-serif;
+    }
+    .nav-item.active { color: var(--orange); }
+    .nav-item .nav-icon { font-size: 1.3rem; }
+
+    /* ─── SECTION BG ─── */
+    .section-bg { background: white; margin-bottom: 8px; }
+
+    /* ─── DIVIDER ─── */
+    .divider { height: 8px; background: var(--gray); }
+
+    /* ─── TOAST ─── */
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(30,30,30,0.92);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 24px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+      z-index: 999;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate-up { animation: slideUp 0.4s ease both; }
+
+    section { animation: slideUp 0.5s ease both; }
+
+    /* ─── SPECIAL OFFER BANNER ─── */
+    .offer-row {
+      display: flex;
+      gap: 8px;
+      padding: 8px 16px;
+    }
+    .offer-block {
+      flex: 1;
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: transform 0.2s;
+      text-align: center;
+    }
+    .offer-block:hover { transform: scale(1.03); }
+    .offer-block .o-icon { font-size: 1.8rem; }
+    .offer-block h5 { font-size: 0.78rem; font-weight: 700; margin-top: 4px; }
+    .offer-block p  { font-size: 0.65rem; margin-top: 1px; }
+
+    /* ─── SEARCH TAGS ─── */
+    .search-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 6px 16px 12px;
+      background: white;
+    }
+    .stag {
+      background: var(--orange-pale);
+      color: var(--orange);
+      border: none;
+      padding: 4px 12px;
+      border-radius: 16px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .stag:hover { background: var(--orange); color: white; }
+  </style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header>
+  <div class="header-top">
+    <div class="logo"><span>R</span>Ramoy Shop</div>
+    <div class="search-bar">
+      <input type="text" placeholder="Cari produk, toko, brand..." id="searchInput"/>
+      <button onclick="doSearch()">🔍</button>
+    </div>
+    <div class="header-icons">
+      <button class="icon-btn" onclick="showToast('💬 Chat dibuka!')">
+        💬<span class="badge">3</span>
+      </button>
+      <button class="icon-btn" onclick="showToast('🛒 Keranjang kamu!')">
+        🛒<span class="badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="nav-cats">
+    <button class="nav-cat active" onclick="setActive(this)">🏠 Semua</button>
+    <button class="nav-cat" onclick="setActive(this)">⚡ Flash Sale</button>
+    <button class="nav-cat" onclick="setActive(this)">📱 Elektronik</button>
+    <button class="nav-cat" onclick="setActive(this)">👗 Fashion</button>
+    <button class="nav-cat" onclick="setActive(this)">🏠 Rumah</button>
+    <button class="nav-cat" onclick="setActive(this)">💄 Kecantikan</button>
+    <button class="nav-cat" onclick="setActive(this)">🍔 Makanan</button>
+    <button class="nav-cat" onclick="setActive(this)">📚 Buku</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ═══ HERO BANNER ═══ -->
+  <div class="banner">
+    <h2>Harbolnas<br>Ramoy 6.6! 🎉</h2>
+    <p>Diskon gila-gilaan sampai 80%<br>gratis ongkir se-Indonesia!</p>
+    <button class="banner-cta" onclick="showToast('🛍️ Yuk belanja sekarang!')">Belanja Sekarang</button>
+    <div class="banner-badge">
+      <div class="disc">80%</div>
+      <small>DISKON</small>
+    </div>
+  </div>
+
+  <!-- ═══ SEARCH TAGS ═══ -->
+  <div class="section-bg">
+    <div class="search-tags">
+      <button class="stag" onclick="showToast('🔍 Mencari: Baju Korea...')">Baju Korea</button>
+      <button class="stag" onclick="showToast('🔍 Mencari: Skincare...')">Skincare</button>
+      <button class="stag" onclick="showToast('🔍 Mencari: Sepatu Pria...')">Sepatu Pria</button>
+      <button class="stag" onclick="showToast('🔍 Mencari: Tas Wanita...')">Tas Wanita</button>
+      <button class="stag" onclick="showToast('🔍 Mencari: Handphone...')">Handphone</button>
+      <button class="stag" onclick="showToast('🔍 Mencari: Laptop...')">Laptop</button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══ CATEGORY ICONS ═══ -->
+  <div class="section-bg">
+    <div class="cat-grid">
+      <div class="cat-item" onclick="showToast('📱 Kategori Elektronik')">
+        <div class="cat-icon" style="background:#fff3e0;">📱</div>
+        <span class="cat-label">Elektronik</span>
+      </div>
+      <div class="cat-item" onclick="showToast('👗 Kategori Fashion')">
+        <div class="cat-icon" style="background:#fce4ec;">👗</div>
+        <span class="cat-label">Fashion</span>
+      </div>
+      <div class="cat-item" onclick="showToast('🏠 Kategori Rumah')">
+        <div class="cat-icon" style="background:#e8f5e9;">🏠</div>
+        <span class="cat-label">Rumah</span>
+      </div>
+      <div class="cat-item" onclick="showToast('💄 Kategori Kecantikan')">
+        <div class="cat-icon" style="background:#f3e5f5;">💄</div>
+        <span class="cat-label">Kecantikan</span>
+      </div>
+      <div class="cat-item" onclick="showToast('🍔 Kategori Makanan')">
+        <div class="cat-icon" style="background:#e3f2fd;">🍔</div>
+        <span class="cat-label">Makanan</span>
+      </div>
+      <div class="cat-item" onclick="showToast('🎮 Kategori Gaming')">
+        <div class="cat-icon" style="background:#e8eaf6;">🎮</div>
+        <span class="cat-label">Gaming</span>
+      </div>
+      <div class="cat-item" onclick="showToast('📚 Kategori Buku')">
+        <div class="cat-icon" style="background:#fff8e1;">📚</div>
+        <span class="cat-label">Buku</span>
+      </div>
+      <div class="cat-item" onclick="showToast('⚽ Kategori Olahraga')">
+        <div class="cat-icon" style="background:#e0f7fa;">⚽</div>
+        <span class="cat-label">Olahraga</span>
+      </div>
+      <div class="cat-item" onclick="showToast('🐾 Kategori Hewan')">
+        <div class="cat-icon" style="background:#fbe9e7;">🐾</div>
+        <span class="cat-label">Hewan</span>
+      </div>
+      <div class="cat-item" onclick="showToast('🧸 Lihat semua kategori')">
+        <div class="cat-icon" style="background:#f5f5f5;">➕</div>
+        <span class="cat-label">Lainnya</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══ SPECIAL OFFERS ═══ -->
+  <div class="section-bg">
+    <div class="offer-row">
+      <div class="offer-block" style="background:linear-gradient(135deg,#ff6b6b,#ee5a24);" onclick="showToast('🔥 Ramoy Daily Deal!')">
+        <div class="o-icon">🔥</div>
+        <h5 style="color:white;">Daily Deal</h5>
+        <p style="color:rgba(255,255,255,0.8);">Diskon harian</p>
+      </div>
+      <div class="offer-block" style="background:linear-gradient(135deg,#a29bfe,#6c5ce7);" onclick="showToast('🆕 Produk terbaru!')">
+        <div class="o-icon">🆕</div>
+        <h5 style="color:white;">Baru Masuk</h5>
+        <p style="color:rgba(255,255,255,0.8);">Produk terkini</p>
+      </div>
+      <div class="offer-block" style="background:linear-gradient(135deg,#55efc4,#00b894);" onclick="showToast('🚚 Gratis ongkir!')">
+        <div class="o-icon">🚚</div>
+        <h5 style="color:white;">Gratis Ongkir</h5>
+        <p style="color:rgba(255,255,255,0.8);">Tanpa minimum</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══ FLASH SALE ═══ -->
+  <section class="section-bg">
+    <div class="section-header">
+      <div class="section-title">
+        ⚡ Flash Sale
+        <div class="countdown">
+          <div class="count-box" id="hh">02</div>
+          <span class="count-sep">:</span>
+          <div class="count-box" id="mm">34</div>
+          <span class="count-sep">:</span>
+          <div class="count-box" id="ss">59</div>
+        </div>
+      </div>
+      <button class="see-all" onclick="showToast('⚡ Semua flash sale')">Lihat Semua ›</button>
+    </div>
+
+    <div class="product-scroll">
+      <!-- Flash Sale Cards -->
+      <div class="product-card mini" onclick="addCart(this,'Earbuds TWS Pro')">
+        <div class="product-img-placeholder" style="background:#e3f2fd;">🎧</div>
+        <div class="discount-badge">-65%</div>
+        <button class="fave-btn">🤍</button>
+        <div class="product-info">
+          <div class="product-name">Earbuds TWS Pro X1</div>
+          <div class="product-price">Rp89.000 <span class="product-original">Rp255.000</span></div>
+          <div class="rating-row">
+            <div class="rating-bar-bg"><div class="rating-bar-fill" style="width:82%"></div></div>
+            <span style="font-size:0.65rem;color:#999">82%</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-card mini" onclick="addCart(this,'Powerbank 20000mAh')">
+        <div class="product-img-placeholder" style="background:#fff3e0;">🔋</div>
+        <div class="discount-badge">-55%</div>
+        <button class="fave-btn">🤍</button>
+        <div class="product-info">
+          <div class="product-name">Powerbank 20000mAh Fast Charge</div>
+          <div class="product-price">Rp135.000 <span class="product-original">Rp300.000</span></div>
+          <div class="rating-row">
+            <div class="rating-bar-bg"><div class="rating-bar-fill" style="width:90%"></div></div>
+            <span style="font-size:0.65rem;color:#999">90%</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-card mini" onclick="addCart(this,'Smartwatch Fit')">
+        <div class="product-img-placeholder" style="background:#f3e5f5;">⌚</div>
+        <div class="discount-badge">-70%</div>
+        <button class="fave-btn">🤍</button>
+        <div class="product-info">
+          <div class="product-name">Smartwatch Fit Pro 2024</div>
+          <div class="product-price">Rp199.000 <span class="product-original">Rp665.000</span></div>
+          <div class="rating-row">
+            <div class="rating-bar-bg"><div class="rating-bar-fill" style="width:75%"></div></div>
+            <span style="font-size:0.65rem;color:#999">75%</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-card mini" onclick="addCart(this,'Sepatu Sneakers')">
+        <div class="product-img-placeholder" style="background:#e8f5e9;">👟</div>
+        <div class="discount-badge">-40%</div>
+        <button class="fave-btn">🤍</button>
+        <div class="product-info">
+          <div class="product-name">Sepatu Sneakers Sport</div>
+          <div class="product-price">Rp179.000 <span class="product-original">Rp299.000</span></div>
+          <div class="rating-row">
+            <div class="rating-bar-bg"><div class="rating-bar-fill" style="width:88%"></div></div>
+            <span style="font-size:0.65rem;color:#999">88%</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-card mini" onclick="addCart(this,'Blender Mini')">
+        <div class="product-img-placeholder" style="background:#fce4ec;">🥤</div>
+        <div class="discount-badge">-50%</div>
+        <button class="fave-btn">🤍</button>
+        <div class="product-info">
+          <div class="product-name">Blender Mini Portable USB</div>
+          <div class="product-price">Rp75.000 <span class="product-original">Rp150.000</span></div>
+          <div class="rating-row">
+            <div class="rating-bar-bg"><div class="rating-bar-fill" style="width:95%"></div></div>
+            <span style="font-size:0.65rem;color:#999">95%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══ PROMO STRIP ═══ -->
+  <div class="section-bg" style="padding-bottom:12px;">
+    <div class="section-header">
+      <div class="section-title">🎁 Promo Spesial</div>
+    </div>
+    <div class="promo-strip">
+      <div class="promo-card" style="background:linear-gradient(135deg,#f093fb,#f5576c);" onclick="showToast('💳 Cashback 20%!')">
+        <h4>Cashback 20%</h4><p>Pakai dompet Ramoy</p><span class="promo-emo">💳</span>
+      </div>
+      <div class="promo-card" style="background:linear-gradient(135deg,#4facfe,#00f2fe);" onclick="showToast('🚚 Gratis Ongkir!')">
+        <h4>Gratis Ongkir</h4><p>Min. transaksi Rp50rb</p><span class="promo-emo">🚚</span>
+      </div>
+      <div class="promo-card" style="background:linear-gradient(135deg,#43e97b,#38f9d7);" onclick="showToast('🎟️ Voucher didapat!')">
+        <h4>Ambil Voucher</h4><p>Diskon s.d Rp100rb</p><span class="promo-emo">🎟️</span>
+      </div>
+      <div class="promo-card" style="background:linear-gradient(135deg,#fa709a,#fee140);" onclick="showToast('🏷️ Brand lokal favorit!')">
+        <h4>Brand Lokal</h4><p>Produk pilihan terbaik</p><span class="promo-emo">🇮🇩</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══ RECOMMENDED ═══ -->
+  <section class="section-bg">
+    <div class="section-header">
+      <div class="section-title">🔥 Pilihan Untukmu</div>
+      <button class="see-all" onclick="showToast('Lihat semua produk')">Lihat Semua ›</button>
+    </div>
+
+    <div class="product-grid">
+      <div class="product-card" onclick="addCart(this,'Kacamata Stylish')">
+        <div class="product-img-placeholder" style="background:#e8eaf6;font-size:3.8rem;">🕶️</div>
+        <div class="discount-badge">-35%</div>
+        <button class="fave-btn">🤍</button>
+        <div class="product-info">
+          <div class="product-name">Kacamata Stylish Anti-UV Unisex</div>
+          <div class="product-price">Rp85.000 <span class="product-original">Rp130.000</span></div>
+          <div class="stars">★★★★★</div>
+          <div class="product-sold">Terjual 2.4rb</div>
+          <span class="free-ship">Gratis Ongkir</span>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="addCart(this,'Tas Ransel Laptop')">
+        <div class="product-img-placeholder" style="background:#fbe9e7;font-size:3.8rem;">🎒</div>
+        <div class="discount-badge">-28%</div>
+        <button class="fave-btn">🤍</button>
+        <div class="product-info">
+          <div class="product-name">Tas Ransel Laptop Anti-Air 15"</div>
+          <div class="product-price">Rp215.000 <span class="product-original">Rp299.000</span></div>
+          <div class="stars">★★★★☆</div>
+          <div class="product-sold">Terjual 1.8rb</div>
+          <span class="free-ship">Gratis Ongkir</span>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="addCart(this,'Kursi Gaming')">
+        <div class="product-img-placeholder" style="background:#e0f7fa;font-size:3.8rem;">🪑</div>
+        <div class="discount-badge">-45%</div>
+        <button class="fave-btn">🤍</button>
+        <div class="product-info">
+          <div class="product-name">Kursi Gaming Ergonomis Lumbar</div>
+          <div class="product-price">Rp899.000 <span class="product-original">Rp1.630.000</span></div>
+          <div class="stars">★★★★★</div>
+          <div class="product-sold">Terjual 567</div>
+          <span class="free-ship">Gratis Ongkir</span>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="addCart(this,'Serum Vitamin C')">
+        <div class="product-img-placeholder" style="background:#fff9c4;font-size:3.8rem;">🧴</div>
+        <div class="discount-badge">-30%</div>
+        <button class="fave-btn">🤍</button>
+        <div class="product-info">
+          <div class="product-name">Serum Vitamin C Brightening 30ml</div>
+          <div class="product-price">Rp95.000 <span class="product-original">Rp136.000</span></div>
+          <div class="stars">★★★★★</div>
+          <div class="product-sold">Terjual 5.6rb</div>
+          <span class="free-ship">Gratis Ongkir</span>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="addCart(this,'Keyboard Mekanikal')">
+        <div class="product-img-placeholder" style="background:#e8f5e9;font-size:3.8rem;">⌨️</div>
+        <div class="discount-badge">-20%</div>
+        <button class="fave-btn">🤍</button>
+        <div class="product-info">
+          <div class="product-name">Keyboard Mekanikal RGB Compact</div>
+          <div class="product-price">Rp399.000 <span class="product-original">Rp499.000</span></div>
+          <div class="stars">★★★★☆</div>
+          <div class="product-sold">Terjual 890</div>
+          <span class="free-ship">Gratis Ongkir</span>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="addCart(this,'Sepatu Heels')">
+        <div class="product-img-placeholder" style="background:#fce4ec;font-size:3.8rem;">👠</div>
+        <div class="discount-badge">-40%</div>
+        <button class="fave-btn">🤍</button>
+        <div class="product-info">
+          <div class="product-name">Sepatu Heels Wanita Block 5cm</div>
+          <div class="product-price">Rp145.000 <span class="product-original">Rp242.000</span></div>
+          <div class="stars">★★★★★</div>
+          <div class="product-sold">Terjual 3.2rb</div>
+          <span class="free-ship">Gratis Ongkir</span>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="addCart(this,'Rice Cooker Digital')">
+        <div class="product-img-placeholder" style="background:#fff3e0;font-size:3.8rem;">🍚</div>
+        <div class="discount-badge">-25%</div>
+        <button class="fave-btn">🤍</button>
+        <div class="product-info">
+          <div class="product-name">Rice Cooker Digital 1.8L Anti Lengket</div>
+          <div class="product-price">Rp275.000 <span class="product-original">Rp367.000</span></div>
+          <div class="stars">★★★★☆</div>
+          <div class="product-sold">Terjual 1.1rb</div>
+          <span class="free-ship">Gratis Ongkir</span>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="addCart(this,'Action Camera')">
+        <div class="product-img-placeholder" style="background:#e3f2fd;font-size:3.8rem;">📷</div>
+        <div class="discount-badge">-50%</div>
+        <button class="fave-btn">🤍</button>
+        <div class="product-info">
+          <div class="product-name">Action Camera 4K Waterproof 30m</div>
+          <div class="product-price">Rp449.000 <span class="product-original">Rp898.000</span></div>
+          <div class="stars">★★★★★</div>
+          <div class="product-sold">Terjual 432</div>
+          <span class="free-ship">Gratis Ongkir</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER INFO ═══ -->
+  <div style="background:white;padding:20px 16px;margin-top:8px;">
+    <div style="text-align:center;margin-bottom:16px;">
+      <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:1.4rem;color:var(--orange);">
+        <span style="background:var(--orange);color:white;padding:2px 8px;border-radius:6px;margin-right:2px;">R</span>Ramoy Shop
+      </div>
+      <p style="font-size:0.75rem;color:var(--text-light);margin-top:4px;">Belanja Hemat, Hidup Nyaman 🛍️</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.72rem;color:var(--text-light);">
+      <div>✅ Produk 100% Original</div>
+      <div>🚚 Pengiriman Cepat</div>
+      <div>💰 Harga Terjangkau</div>
+      <div>🔄 Mudah Dikembalikan</div>
+      <div>💳 Bayar Aman</div>
+      <div>⭐ Rating Terpercaya</div>
+    </div>
+    <p style="font-size:0.65rem;color:#bbb;text-align:center;margin-top:14px;">
+      © 2024 Ramoy Shop · UIN Salatiga · Platform Digital
+    </p>
+  </div>
+
+</main>
+
+<!-- ═══ BOTTOM NAV ═══ -->
+<div class="bottom-nav">
+  <button class="nav-item active" onclick="setNav(this)">
+    <span class="nav-icon">🏠</span>Beranda
+  </button>
+  <button class="nav-item" onclick="setNav(this);showToast('🔍 Halaman Pencarian')">
+    <span class="nav-icon">🔍</span>Cari
+  </button>
+  <button class="nav-item" onclick="setNav(this);showToast('🔔 Notifikasi kamu')">
+    <span class="nav-icon">🔔</span>Notif
+  </button>
+  <button class="nav-item" onclick="setNav(this);showToast('🛒 Keranjang belanja')">
+    <span class="nav-icon">🛒</span>Keranjang
+  </button>
+  <button class="nav-item" onclick="setNav(this);showToast('👤 Profil kamu')">
+    <span class="nav-icon">👤</span>Profil
+  </button>
+</div>
+
+<!-- ═══ TOAST ═══ -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── Cart counter ──
+  let cartCount = 0;
+
+  function addCart(el, name) {
+    cartCount++;
+    document.getElementById('cartCount').textContent = cartCount;
+    // Change fave button to loved
+    const fave = el.querySelector('.fave-btn');
+    if (fave) fave.textContent = '❤️';
+    showToast('🛒 ' + name + ' ditambahkan ke keranjang!');
+  }
+
+  // ── Toast ──
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  // ── Nav active ──
+  function setNav(el) {
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  function setActive(el) {
+    document.querySelectorAll('.nav-cat').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // ── Search ──
+  function doSearch() {
+    const q = document.getElementById('searchInput').value.trim();
+    if (q) showToast('🔍 Mencari: ' + q);
+    else showToast('Ketik dulu apa yang mau dicari!');
+  }
+
+  document.getElementById('searchInput').addEventListener('keypress', e => {
+    if (e.key === 'Enter') doSearch();
+  });
+
+  // ── Countdown Timer ──
+  let totalSeconds = 2 * 3600 + 34 * 60 + 59;
+  function updateCountdown() {
+    if (totalSeconds <= 0) { totalSeconds = 3 * 3600; return; }
+    totalSeconds--;
+    const h = Math.floor(totalSeconds / 3600);
+    const m = Math.floor((totalSeconds % 3600) / 60);
+    const s = totalSeconds % 60;
+    document.getElementById('hh').textContent = String(h).padStart(2, '0');
+    document.getElementById('mm').textContent = String(m).padStart(2, '0');
+    document.getElementById('ss').textContent = String(s).padStart(2, '0');
+  }
+  setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
